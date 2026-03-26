@@ -1067,16 +1067,17 @@
             };
             if (state.token) headers["Authorization"] = "Bearer " + state.token;
             try {
-                const res = await fetch(API + path, {...options,
+                const res = await
+                const API = "/api"; {...options,
                     headers
                 });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || "Something went wrong");
-                return data;
-            } catch (err) {
-                toast(err.message, true);
-                throw err;
-            }
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Something went wrong");
+            return data;
+        } catch (err) {
+            toast(err.message, true);
+            throw err;
+        }
         }
 
         // ─── TOAST ───
@@ -1539,5 +1540,11 @@ async function init() {
 init();
     </script>
 </body>
+<script>
+    async function api(path, options = {}) {
+        const res = await fetch(API + path, {...options
+        });
+    }
+</script>
 
 </html>
